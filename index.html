@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Cybersecurity Prerequisite Quiz</title>
+
+    <style>
+        :root {
+            --primary: #5b4bdb;
+            --primary-dark: #4233b8;
+            --secondary: #12b8a6;
+            --danger: #e63956;
+            --success: #159a5b;
+            --warning: #f3a712;
+            --dark: #15152b;
+            --light: #f5f7ff;
+            --white: #ffffff;
+            --muted: #687087;
+            --border: #dfe3f2;
+            --shadow: 0 22px 60px rgba(30, 38, 90, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--dark);
+            background:
+                radial-gradient(circle at 15% 20%, rgba(91, 75, 219, 0.22), transparent 32%),
+                radial-gradient(circle at 85% 85%, rgba(18, 184, 166, 0.2), transparent 32%),
+                linear-gradient(135deg, #eef1ff, #f8fbff);
+            padding: 24px;
+            overflow-x: hidden;
+        }
+
+        .background-shape {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(4px);
+            z-index: -1;
+            animation: floatShape 9s ease-in-out infinite;
+        }
+
+        .shape-one {
+            width: 220px;
+            height: 220px;
+            top: -70px;
+            right: -60px;
+            background: rgba(91, 75, 219, 0.18);
+        }
+
+        .shape-two {
+            width: 180px;
+            height: 180px;
+            bottom: -55px;
+            left: -50px;
+            background: rgba(18, 184, 166, 0.16);
+            animation-delay: 2s;
+        }
+
+        @keyframes floatShape {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(18px) rotate(12deg);
+            }
+        }
+
+        .app-container {
+            width: min(940px, 100%);
+            min-height: 650px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 28px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            backdrop-filter: blur(14px);
+        }
+
+        .top-banner {
+            padding: 17px 28px;
+            color: var(--white);
+            background: linear-gradient(
+                110deg,
+                var(--primary-dark),
+                var(--primary),
+                var(--secondary)
+            );
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .college-title {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        .subject-badge {
+            padding: 8px 13px;
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .screen {
+            display: none;
+            padding: 42px;
+            animation: fadeIn 0.45s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .hero-icon {
+            width: 92px;
+            height: 92px;
+            margin: 0 auto 18px;
+            border-radius: 25px;
+            display: grid;
+            place-items: center;
+            font-size: 45px;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            box-shadow: 0 16px 34px rgba(91, 75, 219, 0.28);
+        }
+
+        .hero h1 {
+            font-size: clamp(27px, 5vw, 43px);
+            line-height: 1.12;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.65;
+        }
+
+        .instruction-box {
+            margin: 25px 0;
+            padding: 23px;
+            border-radius: 20px;
+            border: 1px solid #deddf8;
+            background: linear-gradient(135deg, #f4f3ff, #effcf9);
+        }
+
+        .instruction-box h2 {
+            margin-bottom: 14px;
+            color: var(--primary-dark);
+            font-size: 19px;
+        }
+
+        .instruction-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px 22px;
+            list-style: none;
+        }
+
+        .instruction-list li {
+            position: relative;
+            padding-left: 26px;
+            color: #41475a;
+            line-height: 1.45;
+            font-size: 14px;
+        }
+
+        .instruction-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--white);
+            background: var(--secondary);
+            font-size: 11px;
+            font-weight: 900;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
+            margin-top: 26px;
+        }
+
+        .field-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .field-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: #373b50;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            font: inherit;
+            color: var(--dark);
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: 12px;
+            outline: none;
+            transition: 0.25s ease;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(91, 75, 219, 0.1);
+        }
+
+        .error-message {
+            min-height: 20px;
+            margin-top: 12px;
+            color: var(--danger);
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .primary-button,
+        .next-button,
+        .restart-button {
+            border: none;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 800;
+            transition: 0.25s ease;
+        }
+
+        .primary-button {
+            display: block;
+            width: min(330px, 100%);
+            margin: 10px auto 0;
+            padding: 15px 22px;
+            color: var(--white);
+            background: linear-gradient(110deg, var(--primary), var(--secondary));
+            border-radius: 13px;
+            box-shadow: 0 10px 24px rgba(91, 75, 219, 0.25);
+        }
+
+        .primary-button:hover,
+        .next-button:hover,
+        .restart-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.05);
+        }
+
+        .quiz-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .student-info-small {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .student-info-small strong {
+            display: block;
+            color: var(--dark);
+            font-size: 16px;
+        }
+
+        .timer-circle {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(circle, var(--white) 60%, transparent 62%),
+                conic-gradient(var(--primary) 360deg, #e6e8f2 0deg);
+            box-shadow: 0 8px 20px rgba(45, 50, 90, 0.14);
+            transition: background 0.3s ease;
+        }
+
+        .timer-content {
+            text-align: center;
+        }
+
+        .timer-number {
+            display: block;
+            font-size: 25px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .timer-label {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .quiz-status {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 10px;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 11px;
+            margin-bottom: 28px;
+            border-radius: 50px;
+            background: #e9ebf5;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 50px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.4s ease;
+        }
+
+        .question-card {
+            padding: 29px;
+            border-radius: 22px;
+            background: linear-gradient(145deg, #ffffff, #f9faff);
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 30px rgba(40, 49, 90, 0.08);
+        }
+
+        .question-number {
+            display: inline-block;
+            margin-bottom: 13px;
+            padding: 7px 12px;
+            color: var(--primary-dark);
+            background: #eceaff;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .question-text {
+            font-size: clamp(20px, 3vw, 27px);
+            line-height: 1.42;
+            margin-bottom: 24px;
+        }
+
+        .options-container {
+            display: grid;
+            gap: 13px;
+        }
+
+        .option-button {
+            width: 100%;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-align: left;
+            color: #33384d;
+            background: var(--white);
+            border: 2px solid #e4e6f0;
+            border-radius: 14px;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 650;
+            transition: 0.22s ease;
+        }
+
+        .option-button:hover:not(:disabled) {
+            border-color: var(--primary);
+            transform: translateX(5px);
+            box-shadow: 0 8px 18px rgba(91, 75, 219, 0.09);
+        }
+
+        .option-letter {
+            flex: 0 0 38px;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: grid;
+            place-items: center;
+            color: var(--primary-dark);
+            background: #efefff;
+            font-weight: 900;
+        }
+
+        .option-button.correct {
+            color: #0c6d40;
+            background: #e8fff3;
+            border-color: var(--success);
+        }
+
+        .option-button.correct .option-letter {
+            color: var(--white);
+            background: var(--success);
+        }
+
+        .option-button.incorrect {
+            color: #a9203a;
+            background: #fff0f3;
+            border-color: var(--danger);
+        }
+
+        .option-button.incorrect .option-letter {
+            color: var(--white);
+            background: var(--danger);
+        }
+
+        .option-button:disabled {
+            cursor: not-allowed;
+        }
+
+        .option-button.dimmed {
+            opacity: 0.58;
+        }
+
+        .feedback-box {
+            display: none;
+            margin-top: 20px;
+            padding: 17px 19px;
+            border-radius: 14px;
+            line-height: 1.55;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box.success {
+            color: #08663a;
+            background: #e8fff3;
+            border: 1px solid #a6ecc9;
+        }
+
+        .feedback-box.error {
+            color: #9b2037;
+            background: #fff0f3;
+            border: 1px solid #f2b7c3;
+        }
+
+        .feedback-box.timeout {
+            color: #8b5a00;
+            background: #fff8e6;
+            border: 1px solid #f2d68f;
+        }
+
+        .feedback-title {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 17px;
+            font-weight: 900;
+        }
+
+        .next-button {
+            display: none;
+            margin: 22px 0 0 auto;
+            padding: 13px 25px;
+            color: var(--white);
+            background: linear-gradient(110deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+        }
+
+        .next-button.show {
+            display: block;
+        }
+
+        .result-header {
+            text-align: center;
+        }
+
+        .result-icon {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 18px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            font-size: 50px;
+            box-shadow: 0 16px 38px rgba(91, 75, 219, 0.28);
+        }
+
+        .result-header h1 {
+            font-size: clamp(28px, 5vw, 42px);
+            margin-bottom: 8px;
+        }
+
+        .result-header p {
+            color: var(--muted);
+        }
+
+        .score-ring {
+            width: 185px;
+            height: 185px;
+            margin: 28px auto;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(circle, white 62%, transparent 64%),
+                conic-gradient(var(--secondary) 0deg, #e9ebf5 0deg);
+            box-shadow: 0 12px 30px rgba(35, 43, 86, 0.12);
+        }
+
+        .score-details {
+            text-align: center;
+        }
+
+        .score-details strong {
+            display: block;
+            font-size: 46px;
+            line-height: 1;
+        }
+
+        .score-details span {
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin: 26px 0;
+        }
+
+        .result-stat {
+            padding: 19px 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: #fafbff;
+        }
+
+        .result-stat strong {
+            display: block;
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+
+        .result-stat span {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .performance-message {
+            padding: 19px;
+            margin-bottom: 22px;
+            text-align: center;
+            border-radius: 15px;
+            font-weight: 750;
+            line-height: 1.55;
+            background: linear-gradient(135deg, #f0efff, #ecfffa);
+        }
+
+        .submission-status {
+            min-height: 25px;
+            margin: 12px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .restart-button {
+            display: block;
+            margin: 8px auto 0;
+            padding: 13px 23px;
+            color: var(--primary-dark);
+            background: #eeecff;
+            border-radius: 12px;
+        }
+
+        .footer-note {
+            padding: 18px;
+            text-align: center;
+            color: #7d8293;
+            background: #f7f8fc;
+            font-size: 12px;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 10px;
+            }
+
+            .app-container {
+                border-radius: 20px;
+            }
+
+            .screen {
+                padding: 25px 18px;
+            }
+
+            .top-banner {
+                padding: 14px 18px;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .instruction-list,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field-group.full-width {
+                grid-column: auto;
+            }
+
+            .quiz-header {
+                align-items: flex-start;
+            }
+
+            .timer-circle {
+                width: 78px;
+                height: 78px;
+            }
+
+            .question-card {
+                padding: 21px 16px;
+            }
+
+            .result-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="background-shape shape-one"></div>
+    <div class="background-shape shape-two"></div>
+
+    <main class="app-container">
+
+        <header class="top-banner">
+            <div class="college-title">
+                Introduction to Cybersecurity
+            </div>
+
+            <div class="subject-badge">
+                Prerequisite Test
+            </div>
+        </header>
+
+        <!-- START SCREEN -->
+        <section id="startScreen" class="screen active">
+
+            <div class="hero">
+                <div class="hero-icon">🛡️</div>
+
+                <h1>Cybersecurity Quiz Challenge</h1>
+
+                <p>
+                    Test your basic knowledge of cybersecurity,
+                    networking, safe computing and digital awareness.
+                </p>
+            </div>
+
+            <div class="instruction-box">
+                <h2>Quiz Instructions</h2>
+
+                <ul class="instruction-list">
+                    <li>There are 25 multiple-choice questions.</li>
+                    <li>You will get only 20 seconds per question.</li>
+                    <li>Only one question will appear at a time.</li>
+                    <li>Each correct answer carries 1 mark.</li>
+                    <li>Your selected answer will lock immediately.</li>
+                    <li>You cannot change an answer after selecting it.</li>
+                    <li>The correct answer will appear after submission.</li>
+                    <li>Unanswered questions receive zero marks.</li>
+                    <li>Click Next Question after checking the answer.</li>
+                    <li>Your final score will be stored in Google Sheets.</li>
+                </ul>
+            </div>
+
+            <form id="studentForm">
+
+                <div class="form-grid">
+
+                    <div class="field-group">
+                        <label for="studentName">Student Name *</label>
+
+                        <input
+                            type="text"
+                            id="studentName"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="field-group">
+                        <label for="prn">PRN / Roll Number *</label>
+
+                        <input
+                            type="text"
+                            id="prn"
+                            placeholder="Enter your PRN"
+                            required
+                        >
+                    </div>
+
+                    <div class="field-group">
+                        <label for="section">Section *</label>
+
+                        <select id="section" required>
+                            <option value="">Select section</option>
+                            <option value="A">Section A</option>
+                            <option value="B">Section B</option>
+                            <option value="C">Section C</option>
+                            <option value="D">Section D</option>
+                            <option value="E">Section E</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="email">Email ID *</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div id="formError" class="error-message"></div>
+
+                <button type="submit" class="primary-button">
+                    Start Quiz
+                </button>
+
+            </form>
+        </section>
+
+        <!-- QUIZ SCREEN -->
+        <section id="quizScreen" class="screen">
+
+            <div class="quiz-header">
+
+                <div class="student-info-small">
+                    <strong id="displayStudentName">Student Name</strong>
+                    <span id="displayStudentDetails"></span>
+                </div>
+
+                <div id="timerCircle" class="timer-circle">
+                    <div class="timer-content">
+                        <span id="timerNumber" class="timer-number">20</span>
+                        <span class="timer-label">Seconds</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="quiz-status">
+                <span id="questionProgress">Question 1 of 25</span>
+                <span id="liveScore">Score: 0</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+
+            <article class="question-card">
+
+                <span id="questionBadge" class="question-number">
+                    Question 1
+                </span>
+
+                <h2 id="questionText" class="question-text"></h2>
+
+                <div id="optionsContainer" class="options-container"></div>
+
+                <div id="feedbackBox" class="feedback-box">
+                    <span id="feedbackTitle" class="feedback-title"></span>
+                    <span id="feedbackText"></span>
+                </div>
+
+                <button id="nextButton" class="next-button" type="button">
+                    Next Question →
+                </button>
+
+            </article>
+
+        </section>
+
+        <!-- RESULT SCREEN -->
+        <section id="resultScreen" class="screen">
+
+            <div class="result-header">
+
+                <div class="result-icon">🏆</div>
+
+                <h1>Quiz Completed!</h1>
+
+                <p id="resultStudentName">
+                    Your result has been calculated.
+                </p>
+
+            </div>
+
+            <div id="scoreRing" class="score-ring">
+                <div class="score-details">
+                    <strong id="finalPercentage">0%</strong>
+                    <span id="finalScoreText">0 out of 25</span>
+                </div>
+            </div>
+
+            <div class="result-grid">
+
+                <div class="result-stat">
+                    <strong id="correctCount">0</strong>
+                    <span>Correct</span>
+                </div>
+
+                <div class="result-stat">
+                    <strong id="incorrectCount">0</strong>
+                    <span>Incorrect</span>
+                </div>
+
+                <div class="result-stat">
+                    <strong id="unansweredCount">0</strong>
+                    <span>Unanswered</span>
+                </div>
+
+                <div class="result-stat">
+                    <strong id="timeTakenResult">0:00</strong>
+                    <span>Time Taken</span>
+                </div>
+
+            </div>
+
+            <div id="performanceMessage" class="performance-message"></div>
+
+            <div id="submissionStatus" class="submission-status">
+                Saving your result...
+            </div>
+
+            <button
+                id="restartButton"
+                class="restart-button"
+                type="button"
+            >
+                Return to Home
+            </button>
+
+        </section>
+
+        <footer class="footer-note">
+            Cybersecurity Prerequisite Assessment • One mark per correct answer
+        </footer>
+
+    </main>
+
+    <script>
+        /*
+        ==========================================================
+        GOOGLE SHEET WEB APP URL
+        ==========================================================
+
+        After publishing your Google Apps Script as a Web App,
+        paste its URL between the quotation marks below.
+
+        Example:
+        const GOOGLE_SCRIPT_URL =
+            "https://script.google.com/macros/s/ABC123/exec";
+        */
+
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzK03dgzlEgpiy6LDr0lWZTTWoHjFr6V5QMZUyA0C9Z0xf9nK0ArmAL3OzFyHiniLZD/exec";
+
+        const QUESTION_TIME = 20;
+
+        const questions = [
+            {
+                question:
+                    'A student installs software from an unknown website because it was "free." What is the biggest immediate concern?',
+                options: [
+                    "Lower Internet speed",
+                    "Malware infection",
+                    "Battery charging slower",
+                    "Monitor brightness decreases"
+                ],
+                answer: 1
+            },
+            {
+                question:
+                    "Which operating system is commonly used on web servers?",
+                options: [
+                    "Linux",
+                    "MS Paint",
+                    "Adobe Reader",
+                    "VLC Media Player"
+                ],
+                answer: 0
+            },
+            {
+                question: "A strong password is:",
+                options: [
+                    "Rahul123",
+                    "Password",
+                    "MyName@123",
+                    "M#9qL2!xP7"
+                ],
+                answer: 3
+            },
+            {
+                question:
+                    "Which protocol is mainly used to securely browse websites?",
+                options: [
+                    "FTP",
+                    "HTTP",
+                    "HTTPS",
+                    "SMTP"
+                ],
+                answer: 2
+            },
+            {
+                question:
+                    "A company has 100 computers connected together inside one office. This is called a:",
+                options: [
+                    "WAN",
+                    "MAN",
+                    "LAN",
+                    "PAN"
+                ],
+                answer: 2
+            },
+            {
+                question:
+                    "Which device mainly connects different networks together?",
+                options: [
+                    "Keyboard",
+                    "Router",
+                    "Scanner",
+                    "Printer"
+                ],
+                answer: 1
+            },
+            {
+                question:
+                    "What is the primary purpose of a firewall?",
+                options: [
+                    "Increase Internet speed",
+                    "Block unauthorized network traffic",
+                    "Compress files",
+                    "Store passwords"
+                ],
+                answer: 1
+            },
+            {
+                question:
+                    "Which file is most risky to open from an unknown sender?",
+                options: [
+                    "report.pdf",
+                    "photo.jpg",
+                    "invoice.exe",
+                    "notes.txt"
+                ],
+                answer: 2
+            },
+            {
+                question:
+                    "Which statement about software updates is most accurate?",
+                options: [
+                    "Updates only change the user interface.",
+                    "Updates may fix security weaknesses.",
+                    "Updates permanently slow the computer.",
+                    "Updates delete user files."
+                ],
+                answer: 1
+            },
+            {
+                question:
+                    "A website begins with https://. This mainly indicates that:",
+                options: [
+                    "The website is guaranteed safe.",
+                    "Communication between browser and server is encrypted.",
+                    "The website is government approved.",
+                    "The website cannot be hacked."
+                ],
+                answer: 1
+            },
+            {
+                question:
+                    "Which email is most suspicious?",
+                options: [
+                    "College notice from official domain.",
+                    "Email asking for your password to verify your account.",
+                    "Library reminder.",
+                    "Placement schedule from Training Cell."
+                ],
+                answer: 1
+            },
+            {
+                question:
+                    "Which of the following is an example of authentication?",
+                options: [
+                    "Locking a room",
+                    "Showing an ID card before entering a lab",
+                    "Installing antivirus",
+                    "Connecting to Wi-Fi"
+                ],
+                answer: 1
+            },
+            {
+                question:
+                    "Two students are sharing one computer. Which action provides the best accountability?",
+                options: [
+                    "Sharing one login account.",
+                    "Separate user accounts for each student.",
+                    "Using Guest account.",
+                    "Keeping passwords written near the computer."
+                ],
+                answer: 1
+            },
+            {
+                question:
+                    "Which activity is least appropriate on a public Wi-Fi network?",
+                options: [
+                    "Reading news",
+                    "Watching YouTube",
+                    "Logging into online banking without protection",
+                    "Checking weather"
+                ],
+                answer: 2
+            },
+            {
+                question:
+                    "A computer suddenly becomes slow after installing an unknown application. What should be your first action?",
+                options: [
+                    "Ignore it.",
+                    "Disconnect from the Internet and run a security scan.",
+                    "Buy more RAM immediately.",
+                    "Delete all personal files."
+                ],
+                answer: 1
+            },
+            {
+                question:
+                    "While downloading a project file, your browser displays a warning that the file may be harmful. What should you do first?",
+                options: [
+                    "Ignore the warning.",
+                    "Verify the source before downloading.",
+                    "Disable antivirus.",
+                    "Restart the computer."
+                ],
+                answer: 1
+            },
+            {
+                question:
+                    "Which is the best example of two-factor authentication?",
+                options: [
+                    "Username and password",
+                    "Password and security question",
+                    "Password and OTP sent to phone",
+                    "Two passwords"
+                ],
+                answer: 2
+            },
+            {
+                question:
+                    "A student clicks a suspicious email link. What should be the immediate action?",
+                options: [
+                    "Share it",
+                    "Close the browser, disconnect the Internet if needed, and report the incident",
+                    "Ignore it",
+                    "Delete all files"
+                ],
+                answer: 1
+            },
+            {
+                question:
+                    "Which is a common backup device?",
+                options: [
+                    "RAM",
+                    "USB Flash Drive",
+                    "CPU",
+                    "Graphics Card"
+                ],
+                answer: 1
+            },
+            {
+                question:
+                    "Which software is used to detect malware?",
+                options: [
+                    "Antivirus",
+                    "Spreadsheet",
+                    "Browser",
+                    "Media Player"
+                ],
+                answer: 0
+            },
+            {
+                question:
+                    "A lottery email asking you to pay a processing fee is an example of:",
+                options: [
+                    "Data Compression",
+                    "Phishing Scam",
+                    "File Sharing",
+                    "Cloud Storage"
+                ],
+                answer: 1
+            },
+            {
+                question:
+                    "What is the best protection against accidental file loss?",
+                options: [
+                    "Rename files",
+                    "Regular backups",
+                    "Increase brightness",
+                    "Install RAM"
+                ],
+                answer: 1
+            },
+            {
+                question:
+                    "What is the main function of DNS?",
+                options: [
+                    "Encrypt traffic",
+                    "Convert domain names into IP addresses",
+                    "Scan viruses",
+                    "Store web pages"
+                ],
+                answer: 1
+            },
+            {
+                question:
+                    "Which is an example of cloud storage?",
+                options: [
+                    "MS Word",
+                    "Google Drive",
+                    "Notepad",
+                    "VLC"
+                ],
+                answer: 1
+            },
+            {
+                question:
+                    "A laptop crashes before assignment submission. What would have prevented the data loss?",
+                options: [
+                    "Using a longer filename",
+                    "Keeping a backup in the cloud or an external drive",
+                    "Using a higher screen resolution",
+                    "Installing a printer"
+                ],
+                answer: 1
+            }
+        ];
+
+        const startScreen = document.getElementById("startScreen");
+        const quizScreen = document.getElementById("quizScreen");
+        const resultScreen = document.getElementById("resultScreen");
+
+        const studentForm = document.getElementById("studentForm");
+        const formError = document.getElementById("formError");
+
+        const questionText = document.getElementById("questionText");
+        const questionBadge = document.getElementById("questionBadge");
+        const optionsContainer =
+            document.getElementById("optionsContainer");
+
+        const questionProgress =
+            document.getElementById("questionProgress");
+
+        const progressBar = document.getElementById("progressBar");
+        const liveScore = document.getElementById("liveScore");
+
+        const timerNumber = document.getElementById("timerNumber");
+        const timerCircle = document.getElementById("timerCircle");
+
+        const feedbackBox = document.getElementById("feedbackBox");
+        const feedbackTitle = document.getElementById("feedbackTitle");
+        const feedbackText = document.getElementById("feedbackText");
+        const nextButton = document.getElementById("nextButton");
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let incorrectAnswers = 0;
+        let unansweredQuestions = 0;
+        let timeRemaining = QUESTION_TIME;
+        let timerInterval = null;
+        let answerLocked = false;
+        let quizStartTime = null;
+        let quizEndTime = null;
+
+        let student = {
+            name: "",
+            prn: "",
+            section: "",
+            email: ""
+        };
+
+        const answerRecords = [];
+
+        studentForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const studentName =
+                document.getElementById("studentName").value.trim();
+
+            const prn =
+                document.getElementById("prn").value.trim();
+
+            const section =
+                document.getElementById("section").value.trim();
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            if (!studentName || !prn || !section || !email) {
+                formError.textContent =
+                    "Please complete all required student details.";
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                formError.textContent =
+                    "Please enter a valid email address.";
+                return;
+            }
+
+            formError.textContent = "";
+
+            student = {
+                name: studentName,
+                prn: prn,
+                section: section,
+                email: email
+            };
+
+            document.getElementById("displayStudentName").textContent =
+                student.name;
+
+            document.getElementById("displayStudentDetails").textContent =
+                `${student.prn} • Section ${student.section}`;
+
+            currentQuestionIndex = 0;
+            score = 0;
+            incorrectAnswers = 0;
+            unansweredQuestions = 0;
+
+            answerRecords.length = 0;
+            quizStartTime = new Date();
+
+            showScreen(quizScreen);
+            loadQuestion();
+        });
+
+        function isValidEmail(email) {
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailPattern.test(email);
+        }
+
+        function showScreen(screenToShow) {
+            [startScreen, quizScreen, resultScreen].forEach(screen => {
+                screen.classList.remove("active");
+            });
+
+            screenToShow.classList.add("active");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function loadQuestion() {
+            clearInterval(timerInterval);
+
+            answerLocked = false;
+            timeRemaining = QUESTION_TIME;
+
+            feedbackBox.className = "feedback-box";
+            feedbackTitle.textContent = "";
+            feedbackText.textContent = "";
+            nextButton.classList.remove("show");
+
+            const currentQuestion = questions[currentQuestionIndex];
+
+            questionBadge.textContent =
+                `Question ${currentQuestionIndex + 1}`;
+
+            questionProgress.textContent =
+                `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+
+            liveScore.textContent = `Score: ${score}`;
+
+            questionText.textContent = currentQuestion.question;
+
+            const progressPercentage =
+                ((currentQuestionIndex + 1) / questions.length) * 100;
+
+            progressBar.style.width = `${progressPercentage}%`;
+
+            optionsContainer.innerHTML = "";
+
+            currentQuestion.options.forEach((option, index) => {
+                const button = document.createElement("button");
+
+                button.type = "button";
+                button.className = "option-button";
+                button.dataset.index = index;
+
+                button.innerHTML = `
+                    <span class="option-letter">
+                        ${String.fromCharCode(65 + index)}
+                    </span>
+
+                    <span>${escapeHTML(option)}</span>
+                `;
+
+                button.addEventListener("click", function () {
+                    selectAnswer(index);
+                });
+
+                optionsContainer.appendChild(button);
+            });
+
+            updateTimerDisplay();
+            startTimer();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(function () {
+                timeRemaining--;
+
+                updateTimerDisplay();
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeout();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            timerNumber.textContent = timeRemaining;
+
+            const progress =
+                Math.max(0, timeRemaining / QUESTION_TIME);
+
+            const degrees = progress * 360;
+
+            let timerColor = "var(--primary)";
+
+            if (timeRemaining <= 10) {
+                timerColor = "var(--warning)";
+            }
+
+            if (timeRemaining <= 5) {
+                timerColor = "var(--danger)";
+            }
+
+            timerCircle.style.background = `
+                radial-gradient(
+                    circle,
+                    var(--white) 60%,
+                    transparent 62%
+                ),
+                conic-gradient(
+                    ${timerColor} ${degrees}deg,
+                    #e6e8f2 ${degrees}deg
+                )
+            `;
+
+            timerNumber.style.color = timerColor;
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (answerLocked) {
+                return;
+            }
+
+            answerLocked = true;
+            clearInterval(timerInterval);
+
+            const currentQuestion = questions[currentQuestionIndex];
+            const correctIndex = currentQuestion.answer;
+            const buttons =
+                optionsContainer.querySelectorAll(".option-button");
+
+            buttons.forEach(button => {
+                button.disabled = true;
+            });
+
+            const isCorrect = selectedIndex === correctIndex;
+
+            buttons[correctIndex].classList.add("correct");
+
+            if (isCorrect) {
+                score++;
+
+                feedbackBox.className = "feedback-box show success";
+                feedbackTitle.textContent = "Correct Answer!";
+                feedbackText.textContent =
+                    `You earned 1 mark. The correct answer is ${
+                        String.fromCharCode(65 + correctIndex)
+                    }) ${currentQuestion.options[correctIndex]}.`;
+            } else {
+                incorrectAnswers++;
+
+                buttons[selectedIndex].classList.add("incorrect");
+
+                buttons.forEach((button, index) => {
+                    if (
+                        index !== selectedIndex &&
+                        index !== correctIndex
+                    ) {
+                        button.classList.add("dimmed");
+                    }
+                });
+
+                feedbackBox.className = "feedback-box show error";
+                feedbackTitle.textContent = "Incorrect Answer";
+                feedbackText.textContent =
+                    `The correct answer is ${
+                        String.fromCharCode(65 + correctIndex)
+                    }) ${currentQuestion.options[correctIndex]}.`;
+            }
+
+            liveScore.textContent = `Score: ${score}`;
+
+            answerRecords.push({
+                questionNumber: currentQuestionIndex + 1,
+                question: currentQuestion.question,
+                selectedAnswer:
+                    currentQuestion.options[selectedIndex],
+                correctAnswer:
+                    currentQuestion.options[correctIndex],
+                status: isCorrect ? "Correct" : "Incorrect",
+                timeUsed: QUESTION_TIME - timeRemaining
+            });
+
+            nextButton.textContent =
+                currentQuestionIndex === questions.length - 1
+                    ? "View Final Result →"
+                    : "Next Question →";
+
+            nextButton.classList.add("show");
+        }
+
+        function handleTimeout() {
+            if (answerLocked) {
+                return;
+            }
+
+            answerLocked = true;
+            unansweredQuestions++;
+
+            const currentQuestion = questions[currentQuestionIndex];
+            const correctIndex = currentQuestion.answer;
+
+            const buttons =
+                optionsContainer.querySelectorAll(".option-button");
+
+            buttons.forEach((button, index) => {
+                button.disabled = true;
+
+                if (index === correctIndex) {
+                    button.classList.add("correct");
+                } else {
+                    button.classList.add("dimmed");
+                }
+            });
+
+            feedbackBox.className = "feedback-box show timeout";
+            feedbackTitle.textContent = "Time is Over!";
+            feedbackText.textContent =
+                `No answer was recorded. The correct answer is ${
+                    String.fromCharCode(65 + correctIndex)
+                }) ${currentQuestion.options[correctIndex]}.`;
+
+            answerRecords.push({
+                questionNumber: currentQuestionIndex + 1,
+                question: currentQuestion.question,
+                selectedAnswer: "Not Answered",
+                correctAnswer:
+                    currentQuestion.options[correctIndex],
+                status: "Unanswered",
+                timeUsed: QUESTION_TIME
+            });
+
+            nextButton.textContent =
+                currentQuestionIndex === questions.length - 1
+                    ? "View Final Result →"
+                    : "Next Question →";
+
+            nextButton.classList.add("show");
+        }
+
+        nextButton.addEventListener("click", function () {
+            if (!answerLocked) {
+                return;
+            }
+
+            currentQuestionIndex++;
+
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        });
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+
+            quizEndTime = new Date();
+
+            const totalSeconds = Math.round(
+                (quizEndTime - quizStartTime) / 1000
+            );
+
+            const percentage = Math.round(
+                (score / questions.length) * 100
+            );
+
+            document.getElementById("resultStudentName").textContent =
+                `${student.name}, your result is ready.`;
+
+            document.getElementById("finalPercentage").textContent =
+                `${percentage}%`;
+
+            document.getElementById("finalScoreText").textContent =
+                `${score} out of ${questions.length}`;
+
+            document.getElementById("correctCount").textContent = score;
+
+            document.getElementById("incorrectCount").textContent =
+                incorrectAnswers;
+
+            document.getElementById("unansweredCount").textContent =
+                unansweredQuestions;
+
+            document.getElementById("timeTakenResult").textContent =
+                formatTime(totalSeconds);
+
+            const scoreDegrees = (percentage / 100) * 360;
+
+            document.getElementById("scoreRing").style.background = `
+                radial-gradient(
+                    circle,
+                    white 62%,
+                    transparent 64%
+                ),
+                conic-gradient(
+                    var(--secondary) ${scoreDegrees}deg,
+                    #e9ebf5 ${scoreDegrees}deg
+                )
+            `;
+
+            document.getElementById("performanceMessage").textContent =
+                getPerformanceMessage(percentage);
+
+            showScreen(resultScreen);
+
+            submitResultToGoogleSheet(totalSeconds, percentage);
+        }
+
+        function getPerformanceMessage(percentage) {
+            if (percentage >= 90) {
+                return "Outstanding performance! You have excellent basic cybersecurity awareness.";
+            }
+
+            if (percentage >= 75) {
+                return "Very good performance! Your cybersecurity fundamentals are strong.";
+            }
+
+            if (percentage >= 60) {
+                return "Good attempt. Review a few concepts to improve your cybersecurity awareness.";
+            }
+
+            if (percentage >= 40) {
+                return "You have a basic understanding, but important cybersecurity concepts need revision.";
+            }
+
+            return "More practice is required. Carefully revise safe browsing, passwords, malware, networking and backups.";
+        }
+
+        function formatTime(totalSeconds) {
+            const minutes = Math.floor(totalSeconds / 60);
+            const seconds = totalSeconds % 60;
+
+            return `${minutes}:${seconds.toString().padStart(2, "0")}`;
+        }
+
+        async function submitResultToGoogleSheet(
+            totalSeconds,
+            percentage
+        ) {
+            const statusElement =
+                document.getElementById("submissionStatus");
+
+            if (
+                !GOOGLE_SCRIPT_URL ||
+                GOOGLE_SCRIPT_URL.includes("PASTE_YOUR")
+            ) {
+                statusElement.textContent =
+                    "Result calculated, but Google Sheets URL has not yet been configured.";
+
+                statusElement.style.color = "var(--warning)";
+                return;
+            }
+
+            const resultData = {
+                studentName: student.name,
+                prn: student.prn,
+                section: student.section,
+                email: student.email,
+                score: score,
+                totalQuestions: questions.length,
+                percentage: percentage,
+                correctAnswers: score,
+                incorrectAnswers: incorrectAnswers,
+                unanswered: unansweredQuestions,
+                timeTakenSeconds: totalSeconds,
+                startTime: quizStartTime.toISOString(),
+                completionTime: quizEndTime.toISOString(),
+                answers: JSON.stringify(answerRecords)
+            };
+
+            try {
+                const formData = new URLSearchParams();
+
+                Object.entries(resultData).forEach(([key, value]) => {
+                    formData.append(key, value);
+                });
+
+                await fetch(GOOGLE_SCRIPT_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: {
+                        "Content-Type":
+                            "application/x-www-form-urlencoded"
+                    },
+                    body: formData.toString()
+                });
+
+                statusElement.textContent =
+                    "✓ Your result has been submitted successfully.";
+
+                statusElement.style.color = "var(--success)";
+            } catch (error) {
+                console.error("Submission error:", error);
+
+                statusElement.textContent =
+                    "Result calculated, but submission failed. Please inform your teacher.";
+
+                statusElement.style.color = "var(--danger)";
+            }
+        }
+
+        document
+            .getElementById("restartButton")
+            .addEventListener("click", function () {
+                clearInterval(timerInterval);
+
+                studentForm.reset();
+                formError.textContent = "";
+
+                currentQuestionIndex = 0;
+                score = 0;
+                incorrectAnswers = 0;
+                unansweredQuestions = 0;
+                answerRecords.length = 0;
+
+                showScreen(startScreen);
+            });
+
+        function escapeHTML(value) {
+            return value
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#039;");
+        }
+
+        /*
+        Prevent accidental page closing during an active quiz.
+        */
+        window.addEventListener("beforeunload", function (event) {
+            if (
+                quizScreen.classList.contains("active") &&
+                currentQuestionIndex < questions.length
+            ) {
+                event.preventDefault();
+                event.returnValue = "";
+            }
+        });
+    </script>
+
+</body>
+</html>
